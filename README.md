@@ -73,6 +73,8 @@ npx hardhat run scripts/export-events.ts --network sepolia
 
 ## Веб-интерфейс
 
+Опубликован на GitHub Pages: https://apivanushkin.github.io/payflaw/ (обновляется при каждом изменении папки `frontend` в `main`). Нужен MetaMask с сетью Sepolia.
+
 ```bash
 npx serve frontend     # или: python3 -m http.server -d frontend 8080
 ```
