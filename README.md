@@ -55,7 +55,16 @@ npx hardhat run scripts/demo.ts  # сквозной сценарий: инвес
    с содержимым `{ "PayFlowModule": { "operator": "0x…" } }` и добавьте `--parameters ignition/parameters.json`.
 5. Адреса появятся в `ignition/deployments/chain-11155111/deployed_addresses.json`. Закоммитьте эту папку, впишите адреса ниже и в `frontend/config.js`.
 
-**Развёрнутые контракты (Sepolia):** _ещё не развёрнуты_
+**Развёрнутые контракты (Sepolia, 14.12.2026):**
+
+| Контракт | Адрес |
+|---|---|
+| LoanRegistry | [0xc019D418C0C0C9A515e9D69F8a94770dF26870AF](https://sepolia.etherscan.io/address/0xc019D418C0C0C9A515e9D69F8a94770dF26870AF) |
+| LendingPool | [0x63B32652eD85f1d9a646956243709FCAdB96aFF8](https://sepolia.etherscan.io/address/0x63B32652eD85f1d9a646956243709FCAdB96aFF8) |
+| TestUSD | [0x2B1C73a7eE260e22CF7330c28F8A31FD147B26ab](https://sepolia.etherscan.io/address/0x2B1C73a7eE260e22CF7330c28F8A31FD147B26ab) |
+
+Администратор и оператор — тестовый аккаунт `0x4dee9D94b4496E4c339E2faEAcbDEf87047E4A45`. Проверено вызовами `hasRole`: пул имеет `LENDER_ROLE` в реестре, связи `pool.asset()` и `pool.registry()` верны.
+Для RPC подойдёт бесплатный публичный узел `https://ethereum-sepolia-rpc.publicnode.com`. Если деплой прервался с ошибкой про nonce, запустите ту же команду снова: Ignition продолжит с места остановки.
 
 История операций в CSV (для инвестора или аудитора):
 ```bash
