@@ -1,6 +1,7 @@
 // Выгрузка истории операций реестра в CSV (US-09).
 // Запуск: npx hardhat run scripts/export-events.ts --network sepolia
-// Адрес берётся из ignition/deployments/chain-<id>/deployed_addresses.json или из REGISTRY_ADDRESS.
+// Адрес берётся из ignition/deployments/chain-<id>/deployed_addresses.json или из REGISTRY_ADDRESS,
+// начальный блок — из журнала деплоя Ignition или из FROM_BLOCK.
 import { existsSync, readFileSync } from "node:fs";
 import { network } from "hardhat";
 import { exportRegistryEvents } from "./lib/events.js";
@@ -15,7 +16,19 @@ if (!address && existsSync(deployments)) {
 }
 if (!address) throw new Error(`Не найден адрес реестра: задайте REGISTRY_ADDRESS или задеплойте модуль (${deployments})`);
 
+// Блок деплоя реестра: с него начинаем поиск событий
+let fromBlock = Number(process.env.FROM_BLOCK ?? 0);
+const journal = `ignition/deployments/chain-${chainId}/journal.jsonl`;
+if (!process.env.FROM_BLOCK && !process.env.REGISTRY_ADDRESS && existsSync(journal)) {
+  for (const line of readFileSync(journal, "utf8").split("\n")) {
+    if (line.includes('"PayFlowModule#LoanRegistry"') && line.includes('"blockNumber"')) {
+      fromBlock = JSON.parse(line).receipt?.blockNumber ?? Number(/"blockNumber":(\d+)/.exec(line)![1]);
+      break;
+    }
+  }
+}
+
 const registry = await ethers.getContractAt("LoanRegistry", address);
 const out = `loan-history-chain-${chainId}.csv`;
-const n = await exportRegistryEvents(registry, out);
+const n = await exportRegistryEvents(registry, out, fromBlock);
 console.log(`Выгружено событий: ${n} → ${out}`);

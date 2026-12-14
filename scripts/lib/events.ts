@@ -3,8 +3,12 @@ import { writeFileSync } from "node:fs";
 /** Минимальный тип контракта реестра для выгрузки событий (ethers v6). */
 type Registry = {
   filters: Record<string, () => unknown>;
-  queryFilter: (filter: any, fromBlock?: number) => Promise<any[]>;
+  queryFilter: (filter: any, fromBlock?: number, toBlock?: number) => Promise<any[]>;
+  runner?: { provider?: { getBlockNumber: () => Promise<number> } | null } | null;
 };
+
+// Публичные RPC-узлы ограничивают диапазон блоков в одном запросе eth_getLogs
+const BLOCK_RANGE = 40_000;
 
 const COLUMNS = [
   "block",
@@ -31,7 +35,12 @@ const USD = (v: bigint | undefined) => (v === undefined ? "" : (Number(v) / 1e6)
  */
 export async function exportRegistryEvents(registry: Registry, outFile: string, fromBlock = 0) {
   const names = ["LoanIssued", "LoanRepaid", "LoanClosed", "LoanDefaulted"];
-  const events = (await Promise.all(names.map((n) => registry.queryFilter(registry.filters[n](), fromBlock)))).flat();
+  const latest = (await registry.runner?.provider?.getBlockNumber()) ?? fromBlock;
+  const events: any[] = [];
+  for (let from = fromBlock; from <= latest; from += BLOCK_RANGE) {
+    const to = Math.min(from + BLOCK_RANGE - 1, latest);
+    for (const n of names) events.push(...(await registry.queryFilter(registry.filters[n](), from, to)));
+  }
   events.sort((a, b) => a.blockNumber - b.blockNumber || a.index - b.index);
 
   const blockTime = new Map<number, string>();
