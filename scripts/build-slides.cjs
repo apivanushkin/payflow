@@ -352,7 +352,7 @@ const content = (section) => pres.addSlide({ masterName: "CONTENT", sectionTitle
     text(s, h, { x: x + 0.85, y, w: w - 0.85, h: 0.4, fontSize: 18, bold: true });
     text(s, d, { x: x + 0.85, y: y + 0.4, w: w - 0.85, h: 0.4, fontSize: 15, color: "3A4452" });
   });
-  text(s, "Видео: […ссылка…] · контракты в Sepolia: […Etherscan…]", { x, y: 6.4, w, h: 0.35, fontSize: 14, color: MUTED, italic: true });
+  text(s, "Попробовать: apivanushkin.github.io/payflow · видео: […ссылка…]", { x, y: 6.4, w, h: 0.35, fontSize: 14, color: MUTED, italic: true });
   s.addNotes("Показать видео или вживую по сценарию docs/report/demo-script.md. Запасной вариант без сети: npx hardhat run scripts/demo.ts.");
 }
 

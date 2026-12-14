@@ -9,7 +9,7 @@
 | **Команда и роли** | […] — Product Owner; […] — Scrum Master; […] — бизнес-аналитик; […] — разработчик |
 | **Преподаватель** | […] |
 | **Дата сдачи** | […] |
-| **Репозиторий** | […ссылка на GitHub…] |
+| **Репозиторий** | https://github.com/apivanushkin/payflow |
 
 ---
 
@@ -50,7 +50,7 @@ PayFlow выдаёт фрилансерам займы 50–500 USD под бу�
 | # | Цель | Критерий | Срок | Итог |
 |---|---|---|---|---|
 | G1 | Архитектура реестра и контрактов | Документ и диаграмма приняты PO | Неделя 2 | Выполнено: [A-04](../analysis/A-04-architecture.md) |
-| G2 | MVP: выдача, погашение, запрет двойного займа | 100% историй Must по DoD, контракт в Sepolia | Неделя 3 | Частично: реализовано и протестировано; деплой в Sepolia — […] |
+| G2 | MVP: выдача, погашение, запрет двойного займа | 100% историй Must по DoD, контракт в Sepolia | Неделя 3 | Выполнено: 50 автотестов, контракты развёрнуты в Sepolia, автотесты в GitHub Actions |
 | G3 | Прозрачность пула для инвестора | Статистика и события, тесты | Неделя 4 | Выполнено |
 | G4 | Снижение издержек ≥ 40% | Расчёт AS-IS / TO-BE | Неделя 2 | Выполнено для займов ≥ 100–150 USD ([A-02](../analysis/A-02-cost-model.md)) |
 | G5 | Полный набор Scrum-артефактов | 4 × Planning / Review / Retro, Daily, Burndown | Еженедельно | Частично: Planning / Review / Retro — да; Daily и Burndown велись не полностью |
@@ -179,7 +179,7 @@ Truffle и Ganache не использовались (их поддержка п
 
 ### 5.1 Код
 
-Репозиторий: […ссылка…]. Ключевые фрагменты:
+Репозиторий: https://github.com/apivanushkin/payflow. Ключевые фрагменты:
 - проверка двойного кредитования — `LoanRegistry.registerLoan` ([contracts/LoanRegistry.sol](../../contracts/LoanRegistry.sol));
 - погашение с разделением на тело и комиссию — `LendingPool.repay` ([contracts/LendingPool.sol](../../contracts/LendingPool.sol)).
 
@@ -235,7 +235,17 @@ Truffle и Ganache не использовались (их поддержка п
 
 **Демо-видео:** […ссылка…]. Сценарий записи: [demo-script.md](demo-script.md).
 
-**Контракты в Sepolia:** […адреса и ссылки на Etherscan…]
+**Веб-интерфейс:** https://apivanushkin.github.io/payflow/ (нужен MetaMask с сетью Sepolia).
+
+**Контракты в Sepolia** (развёрнуты 14.12.2026):
+
+| Контракт | Адрес |
+|---|---|
+| LoanRegistry | [0xc019D418C0C0C9A515e9D69F8a94770dF26870AF](https://sepolia.etherscan.io/address/0xc019D418C0C0C9A515e9D69F8a94770dF26870AF) |
+| LendingPool | [0x63B32652eD85f1d9a646956243709FCAdB96aFF8](https://sepolia.etherscan.io/address/0x63B32652eD85f1d9a646956243709FCAdB96aFF8) |
+| TestUSD | [0x2B1C73a7eE260e22CF7330c28F8A31FD147B26ab](https://sepolia.etherscan.io/address/0x2B1C73a7eE260e22CF7330c28F8A31FD147B26ab) |
+
+Сквозной сценарий пройден в Sepolia через веб-интерфейс: депозит 1000 tUSD, займ 300 tUSD, отказ во втором займе, погашение 315 tUSD; в пуле 1015 tUSD, цена доли 1,015.
 
 ### Как запустить прототип
 
@@ -248,8 +258,8 @@ npx hardhat run scripts/demo.ts  # сквозной сценарий в конс
 
 **В тестовой сети Sepolia:**
 1. Сохранить ключи в зашифрованное хранилище: `npx hardhat keystore set SEPOLIA_RPC_URL` (то же для `SEPOLIA_PRIVATE_KEY`, `ETHERSCAN_API_KEY`).
-2. Развернуть контракты: `npx hardhat ignition deploy ignition/modules/PayFlow.ts --network sepolia --verify`.
-3. Вписать адреса в `frontend/config.js`, открыть интерфейс через локальный сервер (`npx serve frontend`), подключить MetaMask.
+2. Развернуть контракты: `npx hardhat ignition deploy ignition/modules/PayFlow.ts --network sepolia`.
+3. Вписать адреса в `frontend/config.js`. Интерфейс публикуется на GitHub Pages автоматически (https://apivanushkin.github.io/payflow/); локально — `npx serve frontend`. Подключить MetaMask.
 
 **Симуляция выдачи и погашения займа (в интерфейсе):**
 1. Блок «Инвестор»: «Получить 10 000 tUSD» → «Внести» 1000.
@@ -301,7 +311,7 @@ npx hardhat run scripts/demo.ts  # сквозной сценарий в конс
 
 ## 8. Приложения
 
-- Репозиторий: […ссылка на GitHub…]
+- Репозиторий: https://github.com/apivanushkin/payflow
 - Аналитика: [A-01 процессы](../analysis/A-01-processes.md), [A-02 экономика](../analysis/A-02-cost-model.md), [A-03 платформа](../analysis/A-03-platform-adr.md), [A-04 архитектура](../analysis/A-04-architecture.md), [A-05 реестр](../analysis/A-05-contract-spec.md), [A-07 прототип](../analysis/A-07-prototype.md), [A-08 пул](../analysis/A-08-pool-spec.md)
 - Scrum: [устав](../01-project-charter.md), [бэклог](../02-product-backlog.md), [спринты 1–4](../scrum/)
 - Скриншоты: веб-интерфейс — в разделе 5.2; […Etherscan, Trello, Burndown…]
