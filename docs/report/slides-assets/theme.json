@@ -1,0 +1,19 @@
+{
+  "name": "PayFlow Chain",
+  "headFontFace": "Cambria",
+  "bodyFontFace": "Calibri",
+  "colors": {
+    "dk1": "1A2230",
+    "lt1": "FFFFFF",
+    "dk2": "12303F",
+    "lt2": "EEF4F2",
+    "accent1": "1FA67F",
+    "accent2": "E8A23A",
+    "accent3": "D9573B",
+    "accent4": "2D6C80",
+    "accent5": "8A9AA6",
+    "accent6": "A9DCCB",
+    "hlink": "1F7A9E",
+    "folHlink": "5E6B78"
+  }
+}

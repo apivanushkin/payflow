@@ -7,7 +7,8 @@
   "scripts": {
     "build": "hardhat build",
     "test": "hardhat test",
-    "report": "node scripts/build-report.mjs"
+    "report": "node scripts/build-report.mjs",
+    "slides": "node scripts/build-slides.cjs"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
@@ -19,6 +20,7 @@
     "ethers": "^6.17.0",
     "hardhat": "^3.25.0",
     "mocha": "^12.0.3",
+    "pptxgenjs": "^4.0.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {
