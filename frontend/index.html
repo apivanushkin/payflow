@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PayFlow Chain — демо</title>
+  <style>
+    :root {
+      --bg: #f6f7f9; --card: #fff; --text: #1d2330; --muted: #667085; --line: #e4e7ec;
+      --accent: #2f6fed; --ok: #18794e; --err: #c4320a; --radius: 10px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #111318; --card: #1a1d24; --text: #e6e8ec; --muted: #98a1b2; --line: #2a2f3a; --accent: #5b8ef5; --ok: #3fb67f; --err: #f0794f; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line); background: var(--card); }
+    header h1 { margin: 0; font-size: 18px; }
+    header small { color: var(--muted); }
+    main { max-width: 1100px; margin: 0 auto; padding: 24px; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+    section { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { margin: 0 0 4px; font-size: 16px; }
+    .hint { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+    input { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); font: inherit; }
+    button { margin-top: 12px; padding: 8px 14px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; font: inherit; cursor: pointer; }
+    button.secondary { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+    button:disabled { opacity: .5; cursor: default; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+    .stat span { display: block; font-size: 12px; color: var(--muted); }
+    .stat b { font-size: 18px; font-variant-numeric: tabular-nums; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+    th { color: var(--muted); font-weight: 500; }
+    code { font-size: 12px; word-break: break-all; }
+    #log { font: 12px/1.6 ui-monospace, monospace; max-height: 180px; overflow: auto; margin: 0; white-space: pre-wrap; }
+    .ok { color: var(--ok); } .err { color: var(--err); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>PayFlow Chain</h1>
+      <small>Реестр микрозаймов · только тестовая сеть</small>
+    </div>
+    <div class="row" style="flex: 0 1 auto; align-items: center;">
+      <small id="account">Кошелёк не подключён</small>
+      <button id="connect" style="margin: 0;">Подключить MetaMask</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wide">
+      <h2>Пул и реестр</h2>
+      <p class="hint">Данные читаются напрямую из блокчейна. Их можно проверить на Etherscan без доверия к PayFlow.</p>
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <section>
+      <h2>Инвестор</h2>
+      <p class="hint">Вносите tUSD в пул и получайте доли pfUSD. Комиссии по займам увеличивают стоимость доли.</p>
+      <div class="stats" id="me"></div>
+      <button class="secondary" id="faucet">Получить 10 000 tUSD (кран)</button>
+      <label for="depositAmount">Сумма, tUSD</label>
+      <input id="depositAmount" type="number" min="0" step="0.01" value="1000">
+      <div class="row">
+        <button id="deposit">Внести</button>
+        <button id="withdraw" class="secondary">Вывести</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Оператор PayFlow</h2>
+      <p class="hint">Клиент уже прошёл KYC. В реестр попадает только хеш его идентификатора.</p>
+      <label for="clientId">Идентификатор клиента (для демо — любая строка)</label>
+      <input id="clientId" value="demo:alice">
+      <label for="borrower">Кошелёк заёмщика</label>
+      <input id="borrower" placeholder="0x…">
+      <div class="row">
+        <div><label for="principal">Сумма, tUSD (50–500)</label><input id="principal" type="number" value="300"></div>
+        <div><label for="days">Срок, дней (≤ 90)</label><input id="days" type="number" value="30"></div>
+      </div>
+      <div class="row">
+        <button id="check" class="secondary">Проверить клиента</button>
+        <button id="issue">Выдать займ</button>
+      </div>
+      <label for="defaultId">Номер займа для признания дефолта</label>
+      <div class="row"><input id="defaultId" type="number" min="1"><button id="default" class="secondary" style="margin-top:0">Дефолт</button></div>
+    </section>
+
+    <section>
+      <h2>Фрилансер</h2>
+      <p class="hint">Погашение напрямую в пул: средства зачисляются за один блок.</p>
+      <div class="row">
+        <div><label for="repayId">Номер займа</label><input id="repayId" type="number" min="1" value="1"></div>
+        <div><label for="repayAmount">Сумма, tUSD</label><input id="repayAmount" type="number" step="0.01" value="100"></div>
+      </div>
+      <button id="repay">Погасить</button>
+    </section>
+
+    <section class="wide">
+      <h2>История клиента</h2>
+      <p class="hint">Все займы клиента у всех кредиторов реестра — по хешу идентификатора из блока «Оператор».</p>
+      <button id="history" class="secondary" style="margin-top:0">Показать историю</button>
+      <table><thead><tr><th>№</th><th>Кошелёк</th><th>Сумма</th><th>К возврату</th><th>Погашено</th><th>Срок</th><th>Статус</th></tr></thead><tbody id="loans"></tbody></table>
+    </section>
+
+    <section class="wide">
+      <h2>Журнал</h2>
+      <pre id="log"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
