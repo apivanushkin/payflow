@@ -2,7 +2,7 @@
 
 Учебный проект: блокчейн-реестр микрозаймов для фрилансеров. Управление проектом — по Agile/Scrum.
 
-- Задание: [agile.md](agile.md) · План: [PLAN.md](PLAN.md) · Отчёт (черновик): [docs/report/report.md](docs/report/report.md)
+- Задание: [blockchain.md](blockchain.md) · План: [PLAN.md](PLAN.md) · Отчёт (черновик): [docs/report/report.md](docs/report/report.md)
 
 ## Что внутри
 

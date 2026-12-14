@@ -1,6 +1,6 @@
 # План выполнения задания: блокчейн-микрокредитование PayFlow (Agile/Scrum)
 
-Исходное задание: [agile.md](agile.md)
+Исходное задание: [blockchain.md](blockchain.md)
 
 ## Текущий статус
 
