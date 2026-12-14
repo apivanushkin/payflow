@@ -66,6 +66,8 @@ npx hardhat run scripts/demo.ts  # сквозной сценарий: инвес
 Администратор и оператор — тестовый аккаунт `0x4dee9D94b4496E4c339E2faEAcbDEf87047E4A45`. Проверено вызовами `hasRole`: пул имеет `LENDER_ROLE` в реестре, связи `pool.asset()` и `pool.registry()` верны.
 Для RPC подойдёт бесплатный публичный узел `https://ethereum-sepolia-rpc.publicnode.com`. Если деплой прервался с ошибкой про nonce, запустите ту же команду снова: Ignition продолжит с места остановки.
 
+На новой машине доступ к Sepolia настраивается одной командой: `npm run setup:sepolia` (спросит пароль хранилища и приватный ключ тестового кошелька, затем проверит выгрузкой истории).
+
 История операций в CSV (для инвестора или аудитора):
 ```bash
 npx hardhat run scripts/export-events.ts --network sepolia
