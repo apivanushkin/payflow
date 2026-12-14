@@ -35,7 +35,15 @@ npx hardhat test                 # 50 тестов
 npx hardhat run scripts/demo.ts  # сквозной сценарий: инвестор → займ → отказ во втором займе → погашение → доход
 ```
 
-Показ на защите одной командой: `npm run show` — установит зависимости (если нужно), прогонит 50 тестов и сквозной сценарий в консоли. Сеть и кошелёк не нужны.
+## Демонстрация
+
+Новая машина: `git clone https://github.com/apivanushkin/payflow.git && cd payflow && bash scripts/setup-machine.sh` — Node.js, зависимости, компиляция, проверка тестов, по желанию доступ к Sepolia.
+
+| Скрипт | Что показывает | Нужно |
+|---|---|---|
+| `bash scripts/demo-tests.sh` | 50 автотестов бизнес-правил | — |
+| `bash scripts/demo-console.sh` | Сквозной сценарий в консоли | — |
+| `bash scripts/demo-export.sh` | Выгрузка истории из Sepolia в CSV | доступ к Sepolia (`scripts/setup-keystore.sh`) |
 
 ## Деплой в Sepolia
 

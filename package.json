@@ -10,7 +10,10 @@
     "report": "node scripts/build-report.mjs",
     "slides": "node scripts/build-slides.cjs",
     "setup:sepolia": "bash scripts/setup-keystore.sh",
-    "show": "bash scripts/run-tests.sh"
+    "setup": "bash scripts/setup-machine.sh",
+    "demo:tests": "bash scripts/demo-tests.sh",
+    "demo:console": "bash scripts/demo-console.sh",
+    "demo:export": "bash scripts/demo-export.sh"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
