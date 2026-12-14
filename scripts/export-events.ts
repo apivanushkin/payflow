@@ -30,5 +30,7 @@ if (!process.env.FROM_BLOCK && !process.env.REGISTRY_ADDRESS && existsSync(journ
 
 const registry = await ethers.getContractAt("LoanRegistry", address);
 const out = `loan-history-chain-${chainId}.csv`;
-const n = await exportRegistryEvents(registry, out, fromBlock);
+// В публичной сети — только подтверждённые блоки: узлы за балансировщиком отстают друг от друга на 1–2 блока
+const confirmations = chainId === 31337n ? 0 : 5;
+const n = await exportRegistryEvents(registry, out, fromBlock, confirmations);
 console.log(`Выгружено событий: ${n} → ${out}`);

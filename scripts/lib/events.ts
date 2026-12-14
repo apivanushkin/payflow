@@ -33,9 +33,10 @@ const USD = (v: bigint | undefined) => (v === undefined ? "" : (Number(v) / 1e6)
  * Выгружает все события LoanRegistry в CSV — независимая проверка истории (US-09).
  * Суммы — в USD (6 знаков токена → 2 знака), время — ISO 8601 UTC.
  */
-export async function exportRegistryEvents(registry: Registry, outFile: string, fromBlock = 0) {
+export async function exportRegistryEvents(registry: Registry, outFile: string, fromBlock = 0, confirmations = 0) {
   const names = ["LoanIssued", "LoanRepaid", "LoanClosed", "LoanDefaulted"];
-  const latest = (await registry.runner?.provider?.getBlockNumber()) ?? fromBlock;
+  const head = await registry.runner?.provider?.getBlockNumber();
+  const latest = head === undefined ? fromBlock : Math.max(fromBlock, head - confirmations);
   const events: any[] = [];
   for (let from = fromBlock; from <= latest; from += BLOCK_RANGE) {
     const to = Math.min(from + BLOCK_RANGE - 1, latest);
