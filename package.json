@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "hardhat build",
-    "test": "hardhat test"
+    "test": "hardhat test",
+    "report": "node scripts/build-report.mjs"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox-mocha-ethers": "^4.0.0",
@@ -14,6 +15,7 @@
     "@types/mocha": "^10.0.10",
     "@types/node": "^26.6.12",
     "chai": "^5.3.3",
+    "docx": "^9.16.2",
     "ethers": "^6.17.0",
     "hardhat": "^3.25.0",
     "mocha": "^12.0.3",

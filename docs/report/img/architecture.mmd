@@ -1,0 +1,9 @@
+flowchart TB
+    FR[Фрилансер] -->|заявка| BE[PayFlow: KYC off-chain]
+    BE -->|issueLoan| POOL[LendingPool<br/>деньги]
+    POOL -->|registerLoan / recordRepayment| REG[LoanRegistry<br/>история и правила]
+    POOL <-->|tUSD / USDC| FR
+    INV[Инвестор] -->|deposit / withdraw| POOL
+    AUD[Аудитор, другие кредиторы] -->|чтение, события| REG
+    RAMP[Банк / обменник] <-.->|фиат ↔ стейблкоин| FR
+    RAMP <-.-> INV
