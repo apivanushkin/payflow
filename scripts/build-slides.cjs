@@ -120,7 +120,7 @@ const content = (section) => pres.addSlide({ masterName: "CONTENT", sectionTitle
   s.addText(
     [
       { text: "Иванушкин Алексей Павлович — Product Owner, Scrum Master, аналитик и разработчик", options: { breakLine: true } },
-      { text: "Преподаватель: ст. преп. Моршнев Александр Юрьевич · СГУГиБИ им. Н. И. Вавилова, группа М-БИ-201" },
+      { text: "Преподаватель: ст. преп. Моршнев Александр Юрьевич · СГУГиБИ им. Н. И. Вавилова, группа М-БИ-201 · 15.12.2026" },
     ],
     { placeholder: "team" },
   );
