@@ -117,13 +117,7 @@ const content = (section) => pres.addSlide({ masterName: "CONTENT", sectionTitle
   const s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: SECTIONS.intro });
   s.addText("PayFlow Chain", { placeholder: "title" });
   s.addText("Блокчейн-реестр микрозаймов для фрилансеров · Agile/Scrum", { placeholder: "subtitle" });
-  s.addText(
-    [
-      { text: "Иванушкин Алексей Павлович — Product Owner, Scrum Master, аналитик и разработчик", options: { breakLine: true } },
-      { text: "Преподаватель: ст. преп. Моршнев Александр Юрьевич · СГУГиБИ им. Н. И. Вавилова, группа М-БИ-201 · 15.12.2026" },
-    ],
-    { placeholder: "team" },
-  );
+  s.addText("Иванушкин Алексей Павлович — Product Owner, Scrum Master, аналитик и разработчик", { placeholder: "team" });
   badge(s, "link", W - M - 1.6, 0.8, 1.6, K.accent1, "Chain");
   s.addNotes("Представиться; сказать, что роли Scrum совмещены (проект выполнен одним студентом). Одна фраза о проекте: блокчейн-реестр, который снижает издержки микрозаймов и делает невозможным двойное кредитование.");
 }

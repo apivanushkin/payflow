@@ -5,4 +5,4 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 npx hardhat run scripts/demo.ts
-rm -f loan-history-demo.csv
+#rm -f loan-history-demo.csv
