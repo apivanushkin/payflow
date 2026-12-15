@@ -165,15 +165,14 @@ const center = (text, opts = {}) =>
   new Paragraph({ alignment: AlignmentType.CENTER, children: inline(text, opts.run ?? {}), spacing: opts.spacing });
 
 const titlePage = [
-  center(fields["Вуз, факультет, группа"] ?? "[…]"),
-  ...Array.from({ length: 7 }, () => new Paragraph({})),
+  ...Array.from({ length: 8 }, () => new Paragraph({})),
   center("ОТЧЁТ ПО ПРОЕКТУ", { run: { bold: true, size: 32 } }),
   center("по учебному заданию «Разработка и управление блокчейн-проектом для сервиса микрокредитования (Agile/Scrum)»"),
   new Paragraph({}),
   center(fields["Название проекта"] ?? "", { run: { bold: true, size: 30 } }),
   ...Array.from({ length: 5 }, () => new Paragraph({})),
-  new Paragraph({ indent: { left: 4500 }, children: [new TextRun({ text: "Выполнили:", bold: true })] }),
-  ...(fields["Команда и роли"] ?? "[…]")
+  new Paragraph({ indent: { left: 4500 }, children: [new TextRun({ text: "Выполнил:", bold: true })] }),
+  ...(fields["Исполнитель и роли"] ?? fields["Команда и роли"] ?? "[…]")
     .split(";")
     .map((s) => new Paragraph({ indent: { left: 4500 }, spacing: { line: 300 }, children: inline(s.trim()) })),
   new Paragraph({}),
